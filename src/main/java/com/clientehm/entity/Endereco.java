@@ -1,18 +1,32 @@
 package com.clientehm.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
 @Embeddable
 public class Endereco {
+
+    @Column(nullable = false)
     private String logradouro;
+
+    @Column(nullable = false)
     private String numero;
-    private String complemento;
+
+    private String complemento; // Opcional
+
+    @Column(nullable = false)
     private String bairro;
+
+    @Column(nullable = false)
     private String cidade;
+
+    @Column(nullable = false, length = 2) // Garante que o BD aceite apenas 2 caracteres
     private String estado;
+
+    @Column(nullable = false, length = 8) // Garante que o BD aceite apenas 8 caracteres
     private String cep;
 
-    // Construtores (opcional, mas útil)
+    // Construtores
     public Endereco() {
     }
 
