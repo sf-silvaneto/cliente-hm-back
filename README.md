@@ -1,32 +1,67 @@
-# Clínica HM - Backend
+# 🏥 Clínica HM: Backend
 
-Este repositório contém o código-fonte do backend da aplicação Clínica HM, desenvolvida com Java e Spring Boot.
+API REST do sistema de **prontuário eletrônico** da Clínica HM. Ela cuida das regras de negócio, da persistência e da segurança dos dados de pacientes, médicos e prontuários.
 
-## 🔍 Visão Geral
+![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.1-6DB33F?logo=springboot&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
+![JWT](https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens)
+![License](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
-O backend é o responsável pela lógica de negócio, persistência de dados e por fornecer a API RESTful consumida pelo frontend. Ele gerencia as informações de pacientes, médicos e prontuários de forma segura e transacional.
+> Projeto acadêmico (Ciência da Computação, UnP). O frontend em React/TypeScript está em **[cliente-hm-front](https://github.com/sf-silvaneto/cliente-hm-front)**.
+
+## ✨ Funcionalidades
+
+- 🔐 **Autenticação e autorização** com Spring Security + JWT: login, registro e recuperação de senha de administradores
+- 👤 **Pacientes**: CRUD com validação de CPF/e-mail, alergias e comorbidades
+- 🩺 **Médicos**: CRUD com validação de CRM e ativação/inativação
+- 📋 **Prontuários**:
+  - criados automaticamente no primeiro registro
+  - registros de consultas, exames, procedimentos e encaminhamentos
+  - busca detalhada e troca do médico responsável
 
 ## 🛠️ Tecnologias
 
-* **Java 17**: Linguagem de programação.
-* **Spring Boot 3.1.2**: Framework para desenvolvimento de aplicações Java.
-* **Spring Security**: Segurança e autenticação, com suporte a JWT.
-* **Spring Data JPA**: Abstração para persistência de dados.
-* **ModelMapper 3.1.1**: Facilita o mapeamento entre objetos.
-* **JJWT (Java JWT) 0.11.5**: Implementação de JSON Web Tokens.
-* **MySQL 9.0.0 (Connector)**: Banco de dados relacional.
-* **Maven**: Ferramenta de gerenciamento de dependências.
+Java 17 · Spring Boot 3.1 · Spring Security · Spring Data JPA (Hibernate) · JJWT · ModelMapper · MySQL · Maven
 
-## ✨ Funcionalidades (Visão Backend)
+## 🏗️ Arquitetura
 
-* **Autenticação e Autorização**: Gerenciamento de login, registro, recuperação de senha e controle de acesso baseado em JWT para administradores.
-* **Gestão de Pacientes**: APIs para operações CRUD (Criar, Ler, Atualizar, Deletar) de pacientes, incluindo validações de CPF/email e gerenciamento de coleções como alergias e comorbidades.
-* **Gestão de Médicos**: APIs para operações CRUD de médicos, com validação de CRM e funcionalidade de ativação/inativação.
-* **Gerenciamento de Prontuários**:
-    * Criação de prontuários (se não existirem) ao adicionar o primeiro registro (consulta, exame, procedimento, encaminhamento).
-    * APIs para adicionar e atualizar diferentes tipos de registros ao prontuário, como consultas, exames, procedimentos e encaminhamentos.
-    * Busca detalhada de prontuários, incluindo todos os seus registros associados.
-    * Atualização do médico responsável principal do prontuário.
+```
+src/main/java/com/main/
+├── api/
+│   ├── controller/   # Endpoints REST (Administrador, Paciente, Médico, Prontuário)
+│   ├── model/        # DTOs de entrada e saída
+│   └── exception/    # Tratamento global de erros
+├── domain/
+│   ├── entity/       # Entidades JPA
+│   ├── repository/   # Repositórios Spring Data
+│   └── service/      # Regras de negócio
+├── config/           # Segurança, JWT e CORS
+├── mapper/           # Conversão entidade ↔ DTO
+└── util/
+```
 
-📄 Licença
-Este projeto está licenciado sob a licença MIT - veja o arquivo LICENSE.md na raiz do projeto principal para detalhes.
+## 🚀 Como executar
+
+Pré-requisitos: **Java 17**, **Maven** e um **MySQL** rodando.
+
+Defina as variáveis de ambiente (nunca coloque valores reais no código):
+
+```bash
+export DB_URL=jdbc:mysql://localhost:3306/clinica_hm
+export DB_USERNAME=seu_usuario
+export DB_PASSWORD=sua_senha
+export JWT_SECRET=uma_chave_longa_e_aleatoria
+```
+
+```bash
+mvn spring-boot:run
+```
+
+A API sobe em `http://localhost:8080`.
+
+## 👤 Autor
+
+**Silvestre Fernandes**: [LinkedIn](https://www.linkedin.com/in/silvestrefernandes/) · [GitHub](https://github.com/sf-silvaneto)
+
+Licença [MIT](./LICENSE).

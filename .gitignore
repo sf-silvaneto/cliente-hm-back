@@ -86,3 +86,6 @@ cache/
 #                          # Para segredos, é mais comum usar variáveis de ambiente, Spring Cloud Config Server,
 #                          # ou Vault, e não versionar o arquivo.
 # .env # Para arquivos de variáveis de ambiente
+# IDE
+.idea/
+*.iml
